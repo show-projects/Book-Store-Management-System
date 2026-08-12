@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purchases | Book Store Management System</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../../static/css/style.css">
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .purchase-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        /* ================= STAT CARDS ================= */
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 6px 25px rgba(0,0,0,.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .stat-card h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .stat-card p {
+            margin: 3px 0 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* ================= TOOLBAR ================= */
+
+        .toolbar {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 25px rgba(0,0,0,.05);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 13px;
+            color: #6b7280;
+        }
+
+        .search-box input {
+            padding-left: 42px;
+            min-height: 45px;
+            border-radius: 10px;
+        }
+
+        .form-select {
+            min-height: 45px;
+            border-radius: 10px;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,.05);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 1100px;
+            margin-bottom: 0 !important;
+        }
+
+        thead th {
+            background: #f8fafc;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 16px;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            color: #374151;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* ================= PURCHASE ID ================= */
+
+        .purchase-id {
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        /* ================= SUPPLIER ================= */
+
+        .supplier-name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .supplier-sub {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* ================= BADGES ================= */
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .paid {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .partial {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .pending {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* ================= ACTION BUTTONS ================= */
+
+        .action-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 4px;
+            transition: .2s;
+        }
+
+        .view-btn {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .edit-btn {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ================= AMOUNTS ================= */
+
+        .amount {
+            font-weight: 600;
+        }
+
+        .pending-amount {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .paid-amount {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        /* ================= PAGINATION ================= */
+
+        .table-footer {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .showing-text {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* ================= EMPTY STATE ================= */
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            color: #9ca3af;
+        }
+
+        .empty-state h5 {
+            margin-top: 15px;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 768px) {
+
+            .purchase-container {
+                padding: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .page-header .btn {
+                width: 100%;
+            }
+
+            .table-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="purchase-container">
+
+
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>
+
+                <i class="bi bi-cart-check"></i>
+
+                Purchases
+
+            </h2>
+
+            <p>
+                Manage purchases made from your suppliers.
+            </p>
+
+        </div>
+
+
+        <a
+            href="add_purchase.html"
+            class="btn btn-primary"
+        >
+
+            <i class="bi bi-plus-lg"></i>
+
+            Add Purchase
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================
+         STATISTICS
+    ====================================== -->
+
+    <div class="row g-3">
+
+
+        <!-- Total Purchases -->
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-cart-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>128</h4>
+
+                    <p>Total Purchases</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Purchase Amount -->
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-currency-rupee"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>₹2.85 L</h4>
+
+                    <p>Total Purchase Amount</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Paid -->
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-check-circle"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>₹2.35 L</h4>
+
+                    <p>Amount Paid</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending -->
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-clock-history"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>₹50,000</h4>
+
+                    <p>Supplier Pending</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         SEARCH & FILTER
+    ====================================== -->
+
+    <div class="toolbar">
+
+        <div class="row g-3">
+
+
+            <!-- Search -->
+
+            <div class="col-lg-4">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search purchase ID or supplier..."
+                        onkeyup="filterPurchases()"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Supplier -->
+
+            <div class="col-lg-3">
+
+                <select
+                    id="supplierFilter"
+                    class="form-select"
+                    onchange="filterPurchases()"
+                >
+
+                    <option value="">
+                        All Suppliers
+                    </option>
+
+                    <option value="ABC Stationery">
+                        ABC Stationery
+                    </option>
+
+                    <option value="Shree Books">
+                        Shree Books
+                    </option>
+
+                    <option value="Maharashtra Distributors">
+                        Maharashtra Distributors
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Payment -->
+
+            <div class="col-lg-3">
+
+                <select
+                    id="paymentFilter"
+                    class="form-select"
+                    onchange="filterPurchases()"
+                >
+
+                    <option value="">
+                        All Payment Status
+                    </option>
+
+                    <option value="Paid">
+                        Paid
+                    </option>
+
+                    <option value="Partial">
+                        Partially Paid
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Reset -->
+
+            <div class="col-lg-2">
+
+                <button
+                    class="btn btn-light border w-100"
+                    onclick="resetFilters()"
+                >
+
+                    <i class="bi bi-arrow-counterclockwise"></i>
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         PURCHASE TABLE
+    ====================================== -->
+
+    <div class="table-card">
+
+        <div class="table-responsive">
+
+            <table
+                class="table"
+                id="purchaseTable"
+            >
+
+                <thead>
+
+                    <tr>
+
+                        <th>Purchase ID</th>
+
+                        <th>Date</th>
+
+                        <th>Supplier</th>
+
+                        <th>Items</th>
+
+                        <th>Total Amount</th>
+
+                        <th>Paid</th>
+
+                        <th>Pending</th>
+
+                        <th>Payment Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- PURCHASE 1 -->
+
+                    <tr
+                        data-supplier="ABC Stationery"
+                        data-status="Partial"
+                    >
+
+                        <td>
+
+                            <span class="purchase-id">
+                                PUR-1001
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            12 Aug 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="supplier-name">
+                                ABC Stationery
+                            </div>
+
+                            <div class="supplier-sub">
+                                Pune
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            4 Items
+                        </td>
+
+
+                        <td class="amount">
+                            ₹12,500
+                        </td>
+
+
+                        <td class="paid-amount">
+                            ₹10,000
+                        </td>
+
+
+                        <td class="pending-amount">
+                            ₹2,500
+                        </td>
+
+
+                        <td>
+
+                            <span class="status-badge partial">
+                                Partially Paid
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewPurchase('PUR-1001')"
+                                title="View"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+
+                            <a
+                                href="edit_purchase.html"
+                                class="action-btn edit-btn"
+                                title="Edit"
+                            >
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+
+                            <button
+                                class="action-btn delete-btn"
+                                onclick="deletePurchase('PUR-1001')"
+                                title="Delete"
+                            >
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- PURCHASE 2 -->
+
+                    <tr
+                        data-supplier="Shree Books"
+                        data-status="Paid"
+                    >
+
+                        <td>
+
+                            <span class="purchase-id">
+                                PUR-1002
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            10 Aug 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="supplier-name">
+                                Shree Books
+                            </div>
+
+                            <div class="supplier-sub">
+                                Pune
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            12 Items
+                        </td>
+
+
+                        <td class="amount">
+                            ₹28,750
+                        </td>
+
+
+                        <td class="paid-amount">
+                            ₹28,750
+                        </td>
+
+
+                        <td>
+                            ₹0
+                        </td>
+
+
+                        <td>
+
+                            <span class="status-badge paid">
+                                Paid
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewPurchase('PUR-1002')"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+
+                            <a
+                                href="edit_purchase.html"
+                                class="action-btn edit-btn"
+                            >
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+
+                            <button
+                                class="action-btn delete-btn"
+                                onclick="deletePurchase('PUR-1002')"
+                            >
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- PURCHASE 3 -->
+
+                    <tr
+                        data-supplier="Maharashtra Distributors"
+                        data-status="Pending"
+                    >
+
+                        <td>
+
+                            <span class="purchase-id">
+                                PUR-1003
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            08 Aug 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="supplier-name">
+                                Maharashtra Distributors
+                            </div>
+
+                            <div class="supplier-sub">
+                                Mumbai
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            8 Items
+                        </td>
+
+
+                        <td class="amount">
+                            ₹18,400
+                        </td>
+
+
+                        <td class="paid-amount">
+                            ₹0
+                        </td>
+
+
+                        <td class="pending-amount">
+                            ₹18,400
+                        </td>
+
+
+                        <td>
+
+                            <span class="status-badge pending">
+                                Pending
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewPurchase('PUR-1003')"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+
+                            <a
+                                href="edit_purchase.html"
+                                class="action-btn edit-btn"
+                            >
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+
+                            <button
+                                class="action-btn delete-btn"
+                                onclick="deletePurchase('PUR-1003')"
+                            >
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- PURCHASE 4 -->
+
+                    <tr
+                        data-supplier="ABC Stationery"
+                        data-status="Paid"
+                    >
+
+                        <td>
+
+                            <span class="purchase-id">
+                                PUR-1004
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            05 Aug 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="supplier-name">
+                                ABC Stationery
+                            </div>
+
+                            <div class="supplier-sub">
+                                Pune
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            6 Items
+                        </td>
+
+
+                        <td class="amount">
+                            ₹9,850
+                        </td>
+
+
+                        <td class="paid-amount">
+                            ₹9,850
+                        </td>
+
+
+                        <td>
+                            ₹0
+                        </td>
+
+
+                        <td>
+
+                            <span class="status-badge paid">
+                                Paid
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewPurchase('PUR-1004')"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+
+                            <a
+                                href="edit_purchase.html"
+                                class="action-btn edit-btn"
+                            >
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+
+                            <button
+                                class="action-btn delete-btn"
+                                onclick="deletePurchase('PUR-1004')"
+                            >
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- PURCHASE 5 -->
+
+                    <tr
+                        data-supplier="Shree Books"
+                        data-status="Partial"
+                    >
+
+                        <td>
+
+                            <span class="purchase-id">
+                                PUR-1005
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            01 Aug 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="supplier-name">
+                                Shree Books
+                            </div>
+
+                            <div class="supplier-sub">
+                                Pune
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            15 Items
+                        </td>
+
+
+                        <td class="amount">
+                            ₹32,600
+                        </td>
+
+
+                        <td class="paid-amount">
+                            ₹25,000
+                        </td>
+
+
+                        <td class="pending-amount">
+                            ₹7,600
+                        </td>
+
+
+                        <td>
+
+                            <span class="status-badge partial">
+                                Partially Paid
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewPurchase('PUR-1005')"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+
+                            <a
+                                href="edit_purchase.html"
+                                class="action-btn edit-btn"
+                            >
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+
+                            <button
+                                class="action-btn delete-btn"
+                                onclick="deletePurchase('PUR-1005')"
+                            >
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+
+        <!-- EMPTY STATE -->
+
+        <div
+            class="empty-state"
+            id="emptyState"
+        >
+
+            <i class="bi bi-cart-x"></i>
+
+            <h5>
+                No Purchases Found
+            </h5>
+
+            <p>
+                Try changing your search or filters.
+            </p>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="table-footer">
+
+            <div class="showing-text">
+
+                Showing
+                <strong id="visibleCount">5</strong>
+                purchases
+
+            </div>
+
+
+            <nav>
+
+                <ul class="pagination mb-0">
+
+                    <li class="page-item disabled">
+
+                        <a
+                            class="page-link"
+                            href="#"
+                        >
+                            Previous
+                        </a>
+
+                    </li>
+
+
+                    <li class="page-item active">
+
+                        <a
+                            class="page-link"
+                            href="#"
+                        >
+                            1
+                        </a>
+
+                    </li>
+
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="#"
+                        >
+                            2
+                        </a>
+
+                    </li>
+
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="#"
+                        >
+                            3
+                        </a>
+
+                    </li>
+
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="#"
+                        >
+                            Next
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     DELETE MODAL
+====================================== -->
+
+<div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="bi bi-exclamation-triangle text-danger"></i>
+
+                    Delete Purchase
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                Are you sure you want to delete
+
+                <strong id="deletePurchaseId"></strong>?
+
+                <br>
+
+                <small class="text-muted">
+
+                    This will also affect the purchase record
+                    and inventory after backend integration.
+
+                </small>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-light border"
+                    data-bs-dismiss="modal"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    onclick="confirmDelete()"
+                >
+
+                    <i class="bi bi-trash"></i>
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script>
+
+    let purchaseToDelete = "";
+
+
+    /* =====================================
+       SEARCH + FILTER
+    ===================================== */
+
+    function filterPurchases() {
+
+        const search =
+            document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase();
+
+
+        const supplier =
+            document
+                .getElementById("supplierFilter")
+                .value;
+
+
+        const payment =
+            document
+                .getElementById("paymentFilter")
+                .value;
+
+
+        const rows =
+            document.querySelectorAll(
+                "#purchaseTable tbody tr"
+            );
+
+
+        let visible = 0;
+
+
+        rows.forEach(row => {
+
+            const text =
+                row.innerText.toLowerCase();
+
+
+            const rowSupplier =
+                row.dataset.supplier;
+
+
+            const rowStatus =
+                row.dataset.status;
+
+
+            const searchMatch =
+                text.includes(search);
+
+
+            const supplierMatch =
+                supplier === "" ||
+                rowSupplier === supplier;
+
+
+            const paymentMatch =
+                payment === "" ||
+                rowStatus === payment;
+
+
+            if (
+                searchMatch &&
+                supplierMatch &&
+                paymentMatch
+            ) {
+
+                row.style.display = "";
+
+                visible++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        document.getElementById(
+            "visibleCount"
+        ).innerText = visible;
+
+
+        const empty =
+            document.getElementById("emptyState");
+
+
+        if (visible === 0) {
+
+            empty.style.display = "block";
+
+        } else {
+
+            empty.style.display = "none";
+
+        }
+
+    }
+
+
+
+    /* =====================================
+       RESET FILTERS
+    ===================================== */
+
+    function resetFilters() {
+
+        document.getElementById(
+            "searchInput"
+        ).value = "";
+
+
+        document.getElementById(
+            "supplierFilter"
+        ).value = "";
+
+
+        document.getElementById(
+            "paymentFilter"
+        ).value = "";
+
+
+        filterPurchases();
+
+    }
+
+
+
+    /* =====================================
+       VIEW PURCHASE
+    ===================================== */
+
+    function viewPurchase(id) {
+
+        alert(
+            "Viewing " +
+            id +
+            " (View page will be connected with backend later.)"
+        );
+
+    }
+
+
+
+    /* =====================================
+       DELETE PURCHASE
+    ===================================== */
+
+    function deletePurchase(id) {
+
+        purchaseToDelete = id;
+
+
+        document.getElementById(
+            "deletePurchaseId"
+        ).innerText = id;
+
+
+        const modal =
+            new bootstrap.Modal(
+                document.getElementById("deleteModal")
+            );
+
+
+        modal.show();
+
+    }
+
+
+
+    /* =====================================
+       CONFIRM DELETE
+    ===================================== */
+
+    function confirmDelete() {
+
+        alert(
+            purchaseToDelete +
+            " deleted successfully! (Dummy frontend)"
+        );
+
+
+        const modal =
+            bootstrap.Modal.getInstance(
+                document.getElementById("deleteModal")
+            );
+
+
+        modal.hide();
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
